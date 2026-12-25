@@ -1,7 +1,6 @@
-# lob-sim
+# lob-matching-engine
 
-A deterministic price-time priority limit order book and market-making
-simulator in Python 3.11+.
+A deterministic price-time priority limit order book and market-making simulator in Python 3.11+ by Narayani Mestha.
 
 ## Setup
 
@@ -78,17 +77,17 @@ time. The gap between them reflects the maker's mispricing when filled.
 
 ## Results
 
-Fill in from your own runs.
-
 | Benchmark (100,000 orders) | Value |
-|---|---|
-| Machine / Python | _TBD_ |
-| Throughput (orders/sec) | _TBD_ |
-| p50 latency (us) | _TBD_ |
-| p99 latency (us) | _TBD_ |
+| :--- | :--- |
+| Machine / Python | Windows AMD64 / Python 3.12.10 |
+| Throughput (orders/sec) | 373,863 (447,103 msgs/sec incl. cancels) |
+| p50 latency (us) | 1.70 |
+| p99 latency (us) | 8.40 |
 
 | Simulation, mean +/- std over 20 seeds | Naive | Skew |
-|---|---|---|
-| Final PnL (ticks) | _TBD_ | _TBD_ |
-| Max drawdown (ticks) | _TBD_ | _TBD_ |
-| Mean absolute inventory | _TBD_ | _TBD_ |
+| :--- | :--- | :--- |
+| Final PnL (ticks) | -19,976.2 +/- 83,352.3 | -18,104.5 +/- 4,667.7 |
+| Max drawdown (ticks) | 97,909.4 +/- 64,744.2 | 19,181.9 +/- 4,420.3 |
+| Mean absolute inventory | 221.7 +/- 99.4 | 10.9 +/- 0.4 |
+
+![Seed 42 comparison of NaiveSymmetricMM vs InventorySkewMM](results/comparison.png)
